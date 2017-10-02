@@ -1,18 +1,18 @@
 Welcome to PayIOTA's API documentation!
 
-1. Introduction
+**1. Introduction**
 
 The API provides you programmatical access to our payment gateway’s services. It allows you to create new invoices (address/price pairs) from your IOTA seed, and update the IOTA price of an already created invoice. They are implemented as HTTP(s) POST calls to https://payiota.me/api.php 
 
-2. API Setup
+**2. API Setup**
 
 All necessary information, such as your API key and verification string can be found on your interface after you sign-up for our service. You need a valid email address to do so. You are responsible for keeping your API key safe.
 
-3. API Response
+**3. API Response**
 
 Our API will return to you a JSON array if the call is an invoice creation. If it is a price compensation call, it will return the new price in integer format (number of IOTA’s). 
 
-4. Invoice creation
+**4. Invoice creation**
 
 To create an address/price pair, you will need to send a POST request to the API URL with the following parameters:
 
@@ -28,32 +28,32 @@ If it was not successful, you will get a raw error coded response such as:
 
 ERR_FATAL_3RD_PARTY
 
-5. Security/Privacy
+**5. Security/Privacy**
 
 For security and privacy reasons, you may want to encrypt the custom string on your side. Then, when the payment complete IPN is sent, you can decrypt it on your side. If there is a mismatch, you’d know that the payment was tampered with.
 It is extremely important to check the verification string when you receive the IPN (Instant Payment Notification). 
 
 You should store your verification string from your interface page server-side and verify that the received POST value of ‘verification’ is the same as in your database. If not, someone is attempting to fake transactions.
 
-6. Speed
+**6. Speed**
 
 It takes up to 10 seconds for our server to generate an address from your seed. Therefore, we recommend creating an invoice when a user is created for each item you sell, and storing it in a database. When a user wants to pay, you can pull the invoice out of your database. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call completes very quickly.  
 
-7. Refunds
+**7. Refunds**
 
 You are responsible for all refunds unless there is an error on our side. All the addresses are derived from your seed, so you have direct control over your funds. Please see the legal document for more information. 
 
-8. Fees 
+**8. Fees **
 
 Staying true to IOTA’s idea, we have no service fees either.
 
-9. IPN 
+**9. IPN **
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
 
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
-10. Price Compensation
+**10. Price Compensation**
 
 When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price  to the USD price you have given it on the original creation, you cannot change that. The parameters are the following:
 
@@ -72,10 +72,10 @@ Or
 ERR_NOT_FOUND (address not found)
 
 
-11. Examples
+**11. Examples**
 
 Please see our Github, https://github.com/lacicloud/payiota for PHP examples.
 
-12. Support
+**12. Support**
 
 Our support email address is support@payiota.me - Please be mindful that we do not currently have WooCommerce or Shopify plugin.
