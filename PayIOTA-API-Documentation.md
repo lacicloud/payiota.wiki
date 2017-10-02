@@ -39,15 +39,15 @@ You should store your verification string from your interface page server-side a
 
 It takes up to 10 seconds for our server to generate an address from your seed. Therefore, we recommend creating an invoice when a user is created for each item you sell, and storing it in a database. When a user wants to pay, you can pull the invoice out of your database. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call completes very quickly.  
 
-** 7. Refunds**
+**7. Refunds** 
 
 You are responsible for all refunds unless there is an error on our side. All the addresses are derived from your seed, so you have direct control over your funds. Please see the legal document for more information. 
 
-** 8. Fees **
+**8. Fees**
 
 Staying true to IOTA’s idea, we have no service fees either.
 
-** 9. IPN **
+**9. IPN**
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
 
