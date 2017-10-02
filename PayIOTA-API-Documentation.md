@@ -15,15 +15,21 @@ Our API will return to you a JSON array if the call is an invoice creation. If i
 4. Invoice creation
 
 To create an address/price pair, you will need to send a POST request to the API URL with the following parameters:
+
 api_key=[your_api_key]&price=[price_in_usd]&custom=[custom_string]&action=new
+
 If the request was successful, you will get a response such as this: 
+
 ["YMG9BPGYKCVAHTOLSIOSFNLNHRVBHMVBWEQCCUNOXATFZMBURWSXCSRVMQOWWGUHRELMCKGRWDUXRHBQQSJBMECXUH","29176011"] 
+
 It is a JSON-encoded array. In the 0th place, you have the address your user needs to send the IOTA payment to, for the amount in the 1th place. 
+
 If it was not successful, you will get a raw error coded response such as:
+
 ERR_FATAL_3RD_PARTY
 
-
 5. Security/Privacy
+
 
 6. Speed
 
