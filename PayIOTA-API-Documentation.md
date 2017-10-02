@@ -53,12 +53,19 @@ When an invoice is paid (meaning the address has a balance equal or more than th
 address	The IOTA address the user paid to
 
 realID	Your ID
+
 price	Price in USD
+
 price_iota	Price in IOTA
+
 custom	Your custom string
+
 ipn_url	Your IPN URL
+
 verification	Your verification string (Verify!)
+
 paid_iota	How much IOTA’s your user paid
+
 done	Should be 1. Whether the payment is complete
 
 
