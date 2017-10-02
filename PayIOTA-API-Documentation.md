@@ -50,8 +50,17 @@ Staying true to IOTA’s idea, we have no service fees either.
 **9. IPN**
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
+address	The IOTA address the user paid to
 
-![Click here to view!](https://pasteboard.co/GN538h7.png)
+realID	Your ID
+price	Price in USD
+price_iota	Price in IOTA
+custom	Your custom string
+ipn_url	Your IPN URL
+verification	Your verification string (Verify!)
+paid_iota	How much IOTA’s your user paid
+done	Should be 1. Whether the payment is complete
+
 
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
