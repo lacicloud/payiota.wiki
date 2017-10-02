@@ -1,1 +1,0 @@
-Welcome to PayIOTA's API documentation!
