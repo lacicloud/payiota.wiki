@@ -51,6 +51,8 @@ Staying true to IOTA’s idea, we have no service fees either.
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
 
+![](https://pasteboard.co/GN538h7.png)
+
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
 **10. Price Compensation**
@@ -74,7 +76,7 @@ ERR_NOT_FOUND (address not found)
 
 **11. Examples**
 
-Please see our Github, https://github.com/lacicloud/payiota for PHP examples.
+Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP examples.
 
 **12. Support**
 
