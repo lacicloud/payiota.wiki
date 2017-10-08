@@ -96,4 +96,4 @@ Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP e
 
 **12. Support**
 
-Our support email address is support@payiota.me - Please be mindful that we do not currently have WooCommerce or Shopify plugin.
+Our support email address is support@payiota.me - Please be mindful that we do not currently have WooCommerce (WIP) or Shopify plugin. It also seems like Shopify does not support extra gateways - We have contacted them and are awaiting their reply on implementing our gateway.
