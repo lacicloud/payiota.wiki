@@ -68,6 +68,8 @@ paid_iota	:  How much IOTA’s your user paid
 
 done	:  Should be 1. Whether the payment is complete
 
+created: Date when invoice was created. In UNIX time.
+
 
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
