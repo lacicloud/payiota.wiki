@@ -31,6 +31,7 @@ ERR_IPN_URL_INVALID (when you have no default IPN URL set and you have not speci
 ERR_CUSTOM_INVALID (empty custom variable)
 ERR_PRICE_INVALID (price variable not an integer)
 ERR_API_KEY_INVALID (invalid API key)
+Sorry, a fatal error has occured, service is unavailable! (As a string, if a fatal error happens)
 
 **5. Security/Privacy**
 
