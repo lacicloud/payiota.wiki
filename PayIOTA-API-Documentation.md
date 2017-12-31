@@ -96,7 +96,7 @@ Or
 
 ERR_NOT_FOUND (address not found)
 
-**10. IOTA To USD API **
+**10. IOTA to USD API**
 
 You can use our API to convert an amount of IOTA to it's price in USD.
 
