@@ -104,10 +104,18 @@ It is easy: https://payiota.me/api.php?action=convert_to_usd&iota=amount_you_wan
 
 It will give you the corresponding price in USD. 
 
-**12. Examples**
+**12. Getting the number of users using PayIOTA**
+
+You can also use our API to do that.
+
+Use: https://payiota.me/api.php?action=getnumberofusers
+
+It will return a number.
+
+**13. Examples**
 
 Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP examples.
 
-**13. Support**
+**14. Support**
 
 Our support email address is support@payiota.me - Please be mindful that we do not currently a Shopify plugin. It seems that Shopify does not support extra gateways - We have contacted them and are awaiting their reply on implementing our gateway.
