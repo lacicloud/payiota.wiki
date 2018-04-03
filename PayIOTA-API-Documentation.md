@@ -55,7 +55,8 @@ Staying true to IOTA’s idea, we have no service fees either.
 **9. IPN**
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
-address	The IOTA address the user paid to
+
+address :	The IOTA address the user paid to
 
 realID :	Your ID
 
