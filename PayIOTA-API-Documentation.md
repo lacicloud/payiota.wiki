@@ -113,10 +113,16 @@ Use: https://payiota.me/api.php?action=getnumberofusers
 
 It will return a number.
 
-**13. Examples**
+**13. Getting miscellaneous payment statistics"
+
+Use: https://payiota.me/api.php?action=getpaymentstatistics
+
+Values will be separated by ':'. First one returned will be the total invoices in the system, then the paid ones, then the value of the paid ones. 
+
+**14. Examples**
 
 Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP examples.
 
-**14. Support**
+**15. Support**
 
 Our support email address is support@payiota.me - Please be mindful that we do not currently a Shopify plugin. It seems that Shopify does not support extra gateways - We have contacted them and are awaiting their reply on implementing our gateway.
