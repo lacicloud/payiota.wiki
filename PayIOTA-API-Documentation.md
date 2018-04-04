@@ -113,7 +113,7 @@ Use: https://payiota.me/api.php?action=getnumberofusers
 
 It will return a number.
 
-**13. Getting miscellaneous payment statistics"
+**13. Getting miscellaneous payment statistics**
 
 Use: https://payiota.me/api.php?action=getpaymentstatistics
 
