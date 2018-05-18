@@ -33,26 +33,36 @@ ERR_PRICE_INVALID (price variable not an integer)
 ERR_API_KEY_INVALID (invalid API key)
 Sorry, a fatal error has occured, service is unavailable! (As a string, if a fatal error happens)
 
-**5. Security/Privacy**
+**5. Displaying IOTA address and price **
+
+You can either code the user experience yourself, or use our external.php page:
+
+Construct a link as such: 
+
+https://payiota.me/external.php?price=[price_iota_returned_by_api]&address=[address_returned_by_api]&success_url=[success_url]&cancel_url=[cancel_url]
+
+The success_url and cancel_url denote the URL's to which the user will be redirect to depending on the success or failure of paying the invoice.
+
+**6. Security/Privacy**
 
 For security and privacy reasons, you may want to encrypt the custom string on your side. Then, when the payment complete IPN is sent, you can decrypt it on your side. If there is a mismatch, you’d know that the payment was tampered with.
 It is extremely important to check the verification string when you receive the IPN (Instant Payment Notification). 
 
 You should store your verification string from your interface page server-side and verify that the received POST value of ‘verification’ is the same as in your database. If not, someone is attempting to fake transactions.
 
-**6. Speed**
+**7. Speed**
 
-It takes up to 10 seconds for our server to generate an address from your seed. Therefore, we recommend creating an invoice when a user is created for each item you sell, and storing it in a database. When a user wants to pay, you can pull the invoice out of your database. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call completes very quickly.  
+Since we now have address pregeneration, invoice creation completes very quickly. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call is instant.
 
-**7. Refunds** 
+**8. Refunds** 
 
 You are responsible for all refunds unless there is an error on our side. All the addresses are derived from your seed, so you have direct control over your funds. Please see the legal document for more information. 
 
-**8. Fees**
+**9. Fees**
 
 Staying true to IOTA’s idea, we have no service fees either.
 
-**9. IPN**
+**10. IPN**
 
 When an invoice is paid (meaning the address has a balance equal or more than that of the 1th place in the response when you generated the invoice), our server will send you a POST request with the following variables:
 
@@ -79,7 +89,7 @@ created: Date when invoice was created. In UNIX time.
 
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
-**10. Price Compensation**
+**11. Price Compensation**
 
 When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price  to the USD price you have given it on the original creation, you cannot change that. The parameters are the following:
 
@@ -97,7 +107,7 @@ Or
 
 ERR_NOT_FOUND (address not found)
 
-**11. IOTA to USD API**
+**12. IOTA to USD API**
 
 You can use our API to convert an amount of IOTA to it's price in USD.
 
@@ -105,7 +115,7 @@ It is easy: https://payiota.me/api.php?action=convert_to_usd&iota=amount_you_wan
 
 It will give you the corresponding price in USD. 
 
-**12. Getting the number of users using PayIOTA**
+**13. Getting the number of users using PayIOTA**
 
 You can also use our API to do that.
 
@@ -113,16 +123,16 @@ Use: https://payiota.me/api.php?action=getnumberofusers
 
 It will return a number.
 
-**13. Getting miscellaneous payment statistics**
+**14. Getting miscellaneous payment statistics**
 
 Use: https://payiota.me/api.php?action=getpaymentstatistics
 
 Values will be separated by ':'. First one returned will be the total invoices in the system, then the paid ones, then the value of the paid ones. 
 
-**14. Examples**
+**15. Examples**
 
 Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP examples.
 
-**15. Support**
+**16. Support**
 
-Our support email address is support@payiota.me - Please be mindful that we do not currently a Shopify plugin. It seems that Shopify does not support extra gateways - We have contacted them and are awaiting their reply on implementing our gateway.
+Our support email address is support@payiota.me, feel free to contact us.
