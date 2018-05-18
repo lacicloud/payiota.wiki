@@ -33,9 +33,9 @@ ERR_PRICE_INVALID (price variable not an integer)
 ERR_API_KEY_INVALID (invalid API key)
 Sorry, a fatal error has occured, service is unavailable! (As a string, if a fatal error happens)
 
-**5. Displaying IOTA address and price **
+**5. User Experience**
 
-You can either code the user experience yourself, or use our external.php page:
+You can either code the user experience of paying yourself, or you can use our external.php page:
 
 Construct a link as such: 
 
