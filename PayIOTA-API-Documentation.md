@@ -131,8 +131,22 @@ Values will be separated by ':'. First one returned will be the total invoices i
 
 **15. Getting an invoice's data**
 
+You can get the data of an invoice if you have the invoice's address. Here is how you construct this API call:
+
+action=getinvoice&invoice=[address_of_invoice]
+
+You will get a response like this:
+
+{"content":[{"address":"LKWFORIMUPR9TLUGYKIDVNKCSKZFGETSNHWPGQZIKRXRMMPIBBSLJNDWIUBWKVCIB9YYLVNZINPBHIVTXOSGERTTXX","price":"0","price_iota":"93667","done":"1","created":"1537891767"}],"code":"ERR_OK","message":"Action Successfully completed!","boolean":"success"}
+
+It is a JSON-encoded array that you can easily parse.
+
 Please see the external.php example file on how to use the getinvoice API call:
 https://github.com/lacicloud/payiota/blob/master/www/external.php
+
+**16. Accessing funds in the IOTA wallet**
+
+You have to generate every single address by clicking on the attach to tangle/generate new address button until you reach the last one you see on the PayIOTA dashboard.
 
 **16. Examples**
 
