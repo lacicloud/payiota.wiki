@@ -129,10 +129,15 @@ Use: https://payiota.me/api.php?action=getpaymentstatistics
 
 Values will be separated by ':'. First one returned will be the total invoices in the system, then the paid ones, then the value of the paid ones. 
 
-**15. Examples**
+**15. Getting an invoice's data**
+
+Please see the external.php example file on how to use the getinvoice API call:
+https://github.com/lacicloud/payiota/blob/master/www/external.php
+
+**16. Examples**
 
 Please Github, https://github.com/lacicloud/payiota, 'examples' folder for PHP examples.
 
-**16. Support**
+**17. Support**
 
 Our support email address is support@payiota.me, feel free to contact us.
