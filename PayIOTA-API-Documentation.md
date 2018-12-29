@@ -2,7 +2,7 @@ Welcome to PayIOTA's API documentation!
 
 **1. Introduction**
 
-The API provides you programmatical access to our payment gateway’s services. It allows you to create new invoices (address/price pairs) from your IOTA seed, and update the IOTA price of an already created invoice. They are implemented as HTTP(s) POST calls to https://payiota.me/api.php 
+The API provides you direct access to our payment gateway’s services. It allows you to create new invoices (address/price pairs) from your IOTA seed, and update the IOTA price of an already created invoice. They are implemented as HTTP(s) POST calls to https://payiota.me/api.php 
 
 **2. API Setup**
 
@@ -26,7 +26,7 @@ It is a JSON-encoded array. In the 0th place, you have the address your user nee
 
 If the request was not successful, you will get a raw error coded response such as:
 
-ERR_FATAL_3RD_PARTY (Nodes offline)
+ERR_FATAL_3RD_PARTY (nodes offline)
 ERR_IPN_URL_INVALID (when you have no default IPN URL set and you have not specified a custom IPN URL, or your specified IPN URL is invalid)
 ERR_CUSTOM_INVALID (empty custom variable)
 ERR_PRICE_INVALID (price variable not an integer)
@@ -60,7 +60,7 @@ You are responsible for all refunds unless there is an error on our side. All th
 
 **9. Fees**
 
-Staying true to IOTA’s idea, we have no service fees either.
+Staying true to IOTA’s idea, we have no service fees either, we only charge a yearly membership fee.
 
 **10. IPN**
 
@@ -89,9 +89,9 @@ created: Date when invoice was created. In UNIX time.
 
 IPN’s are only sent once, but you can see all your invoices on the interface page.
 
-**11. Price Compensation**
+**11. Price Compensation/Invoice Update**
 
-When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price  to the USD price you have given it on the original creation, you cannot change that. The parameters are the following:
+When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). It will also update the created value in our database, so your user can pay again and PayIOTA.me will check again. So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price  to the USD price you have given it on the original creation, you cannot change that. The parameters are the following:
 
 api_key=[your_api_key]&address=[address_of_saved_invoice]&verification=[verification_string]&action=update
 
@@ -106,6 +106,10 @@ ERR_DISALLOWED (address not yours or is already paid, check your verification st
 Or
 
 ERR_NOT_FOUND (address not found)
+
+or 
+
+ERR_FATAL_3RD_PARTY (nodes, currency converter or CoinMarketCap offline)
 
 **12. IOTA to USD API**
 
@@ -127,7 +131,7 @@ It will return a number.
 
 Use: https://payiota.me/api.php?action=getpaymentstatistics
 
-Values will be separated by ':'. First one returned will be the total invoices in the system, then the paid ones, then the value of the paid ones. 
+Values will be separated by ':'. First one returned will be the total invoices in the system, then the paid ones, then the value of the paid ones and finally the value of the paid ones in dollars (at the time of creation). 
 
 **15. Getting an invoice's data**
 
