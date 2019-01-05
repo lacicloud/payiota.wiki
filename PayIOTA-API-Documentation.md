@@ -2,7 +2,7 @@ Welcome to PayIOTA's API documentation!
 
 **1. Introduction**
 
-The API provides you direct access to our payment gateway’s services. It allows you to create new invoices (address/price pairs) from your IOTA seed, and update the IOTA price of an already created invoice. They are implemented as HTTP(s) POST calls to https://payiota.me/api.php 
+The API provides you direct access to our payment gateway’s services. It allows you to create new invoices (address/price pairs) from your IOTA seed, and update the IOTA price of an already created invoice. They are implemented as HTTP(s) POST calls to https://payiota.me/api.php endpoint.
 
 **2. API Setup**
 
@@ -10,7 +10,7 @@ All necessary information, such as your API key and verification string can be f
 
 **3. API Response**
 
-Our API will return to you a JSON array if the call is an invoice creation. If it is a price compensation call, it will return the new price in integer format (number of IOTA’s). 
+Our API will return to you a JSON array if the call is an invoice creation, getting invoice, or checking invoice. If it is a price compensation call, it will return the new price in integer format (number of IOTA’s). 
 
 **4. Invoice creation**
 
@@ -31,17 +31,22 @@ ERR_IPN_URL_INVALID (when you have no default IPN URL set and you have not speci
 ERR_CUSTOM_INVALID (empty custom variable)
 ERR_PRICE_INVALID (price variable not an integer)
 ERR_API_KEY_INVALID (invalid API key)
-Sorry, a fatal error has occured, service is unavailable! (As a string, if a fatal error happens)
+ERR_INCORRECT_METHOD (used GET instead of POST for API)
+ERR_PARAMETERS_MISSING (missing parameters for API)
+ERR_API_KEY_DISABLED (yearly invoice due date missed)
+Sorry, a fatal error has occurred, service is unavailable! (As a string, if a fatal error happens)
 
 **5. User Experience**
 
 You can either code the user experience of paying yourself, or you can use our external.php page:
 
-Construct a link as such: 
+Construct a link as such for our payment page: 
 
 https://payiota.me/external.php?price=[price_iota_returned_by_api]&address=[address_returned_by_api]&success_url=[success_url]&cancel_url=[cancel_url]
 
 The success_url and cancel_url denote the URL's to which the user will be redirect to depending on the success or failure of paying the invoice.
+
+Or if you code your own, see how our external.php page works (with the getinvoice and checkinvoice API calls).
 
 **6. Security/Privacy**
 
@@ -52,7 +57,7 @@ You should store your verification string from your interface page server-side a
 
 **7. Speed**
 
-Since we now have address pregeneration, invoice creation completes very quickly. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call is instant.
+Since we now have address pregeneration, invoice creation completes very quickly. To compensate for IOTA price changes, we have another API call for updating the price the moment your user wishes to buy something. That API call is instant. Payments are as fast as the IOTA network with a 5-15 second delay (with the checkinvoice function).
 
 **8. Refunds** 
 
@@ -91,7 +96,7 @@ IPN’s are only sent once, but you can see all your invoices on the interface p
 
 **11. Price Compensation/Invoice Update**
 
-When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). It will also update the created value in our database, so your user can pay again and PayIOTA.me will check again. So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price  to the USD price you have given it on the original creation, you cannot change that. The parameters are the following:
+When you generate an invoice for a later date, it will generate using IOTA’s current price (we do not currently have a time machine). So, we have a quick function for updating an invoices price to the current IOTA price. It will update the IOTA price to the USD price you have given it on the original creation, you cannot change that. It will also update the created value (expiration of invoice) in our database, so your user can pay again and PayIOTA.me will check again for one week starting from the time the API is called. The parameters are the following:
 
 api_key=[your_api_key]&address=[address_of_saved_invoice]&verification=[verification_string]&action=update
 
@@ -147,6 +152,14 @@ It is a JSON-encoded array that you can easily parse.
 
 Please see the external.php example file on how to use the getinvoice API call:
 https://github.com/lacicloud/payiota/blob/master/www/external.php
+
+**16. Triggering a server-side check of invoice payment**
+
+You can use trigger a check that will send the IPN and update the paid value in our database if the invoice is paid. It will return the getinvoice array so that you can check client-side whether the invoice was marked as paid or not by our server. Here is how you construct this API call:
+
+action=checkinvoice&invoice=[address_of_invoice]
+
+It is practically the same as the getinvoice API call, but it will also trigger a server-side check before returning the same as getinvoice.
 
 **16. Accessing funds in the IOTA wallet**
 
