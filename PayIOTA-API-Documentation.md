@@ -27,13 +27,21 @@ It is a JSON-encoded array. In the 0th place, you have the address your user nee
 If the request was not successful, you will get a raw error coded response such as:
 
 ERR_FATAL_3RD_PARTY (nodes offline)
+
 ERR_IPN_URL_INVALID (when you have no default IPN URL set and you have not specified a custom IPN URL, or your specified IPN URL is invalid)
+
 ERR_CUSTOM_INVALID (empty custom variable)
+
 ERR_PRICE_INVALID (price variable not an integer)
+
 ERR_API_KEY_INVALID (invalid API key)
+
 ERR_INCORRECT_METHOD (used GET instead of POST for API)
+
 ERR_PARAMETERS_MISSING (missing parameters for API)
+
 ERR_API_KEY_DISABLED (yearly invoice due date missed)
+
 Sorry, a fatal error has occurred, service is unavailable! (As a string, if a fatal error happens)
 
 **5. User Experience**
