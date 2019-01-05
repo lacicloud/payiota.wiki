@@ -167,7 +167,7 @@ You can use trigger a check that will send the IPN and update the paid value in 
 
 action=checkinvoice&invoice=[address_of_invoice]
 
-It is practically the same as the getinvoice API call, but it will also trigger a server-side check before returning the same as getinvoice.
+It is practically the same as the getinvoice API call, but it will also trigger a server-side check before returning the same as getinvoice. Please see the external.php example file on how to use the checkinvoice API call: https://github.com/lacicloud/payiota/blob/master/www/external.php
 
 **16. Accessing funds in the IOTA wallet**
 
